@@ -1,6 +1,6 @@
 {
   "name": "@awesome-os/cap-desktop",
-  "version": "0.0.0-t9c91c69f.b588c6eb.209ad2ab.0",
+  "version": "0.0.0-t9c91c69f.b588c6eb.72b8839b.0",
   "type": "module",
   "description": "Awesome-OS Desktop Shell Capability — starting with clean Windows 3.11 parity (Program Manager, File Manager, Notepad, Terminal, Control Panel, Calculator, Clock) and evolving to Liquid Glass",
   "exports": {

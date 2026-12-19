@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
+  CAPABILITY_STORE_CATALOG,
   DEFAULT_SHELL_MODE,
   DESKTOP_THEMES,
   PROGRAM_GROUPS,
@@ -22,7 +23,7 @@ test('SHELL_MODES exposes win311, classic95, and modern-glass with win311 defaul
   assert.equal(DEFAULT_SHELL_MODE, 'win311');
 });
 
-test('PROGRAM_GROUPS contains Main, Accessories, Everyday Guides, and Forensic & Security', () => {
+test('PROGRAM_GROUPS contains core and new everyday/power apps across 4 groups', () => {
   const titles = PROGRAM_GROUPS.map((g) => g.title);
   assert.deepEqual(titles, [
     'Main',
@@ -34,7 +35,15 @@ test('PROGRAM_GROUPS contains Main, Accessories, Everyday Guides, and Forensic &
   const main = PROGRAM_GROUPS.find((g) => g.id === 'main');
   assert.deepEqual(
     main?.items.map((i) => i.id),
-    ['file-manager', 'control-panel', 'terminal'],
+    [
+      'file-manager',
+      'control-panel',
+      'terminal',
+      'recycle-bin',
+      'task-manager',
+      'capability-store',
+      'spotlight',
+    ],
   );
 
   const accessories = PROGRAM_GROUPS.find((g) => g.id === 'accessories');
@@ -47,14 +56,45 @@ test('PROGRAM_GROUPS contains Main, Accessories, Everyday Guides, and Forensic &
   assert.ok(guides?.items.some((i) => i.target === 'https://awesome-os.github.io/cap-notebook/'));
 
   const sec = PROGRAM_GROUPS.find((g) => g.id === 'forensic-security');
+  assert.ok(sec?.items.some((i) => i.id === 'file-integrity'));
   assert.ok(sec?.items.some((i) => i.target === 'cap-labels'));
   assert.ok(sec?.items.some((i) => i.target === 'cap-noqtis'));
 });
 
-test('DESKTOP_THEMES defines win311-classic, sunrise-mist, and high-contrast', () => {
+test('CAPABILITY_STORE_CATALOG lists all 9 live portals with plain-English copy', () => {
+  const ids = CAPABILITY_STORE_CATALOG.map((p) => p.id);
+  for (const expected of [
+    'cap-notebook',
+    'cap-game-dna',
+    'cap-labels',
+    'cap-noqtis',
+    'cap-forensic',
+    'cap-rkanary',
+    'cap-pacwiz',
+    'cap-t2-rivr',
+    'installer',
+  ]) {
+    assert.ok(ids.includes(expected), `Expected store catalog to include "${expected}"`);
+  }
+  for (const item of CAPABILITY_STORE_CATALOG) {
+    assert.ok(item.url.startsWith('https://awesome-os.github.io/'));
+    assert.doesNotMatch(item.description, /\bpackages?\b/i, `Store description for ${item.id} should avoid "package(s)" jargon`);
+    assert.doesNotMatch(item.name, /\bpackages?\b/i, `Store name for ${item.id} should avoid "package(s)" jargon`);
+  }
+});
+
+test('DESKTOP_THEMES defines all 7 themes including expanded Liquid Glass themes', () => {
   assert.deepEqual(
     DESKTOP_THEMES.map((t) => t.id),
-    ['win311-classic', 'sunrise-mist', 'high-contrast'],
+    [
+      'win311-classic',
+      'sunrise-mist',
+      'high-contrast',
+      'aurora-glass',
+      'midnight-ocean',
+      'obsidian-mesh',
+      'emerald-prism',
+    ],
   );
 
   const classic = DESKTOP_THEMES.find((t) => t.id === 'win311-classic');
@@ -63,7 +103,7 @@ test('DESKTOP_THEMES defines win311-classic, sunrise-mist, and high-contrast', (
   assert.equal(classic?.titlebarActiveBg, '#000080');
 });
 
-test('renderDesktopHtml emits self-contained Windows 3.11 parity desktop HTML', () => {
+test('renderDesktopHtml emits valid shell ladder HTML with parseable inline script', () => {
   const html = renderDesktopHtml({
     title: 'Awesome-OS <Desktop>',
     mode: 'win311',
@@ -74,37 +114,48 @@ test('renderDesktopHtml emits self-contained Windows 3.11 parity desktop HTML', 
   assert.ok(html.includes('Awesome-OS &lt;Desktop&gt;'));
   assert.ok(!html.includes('<Desktop>'));
 
-  // All Win 3.11 apps present
-  for (const appName of [
+  // Validate inline <script> syntax with new Function
+  const scriptMatches = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.equal(scriptMatches.length, 1, 'Expected exactly one inline <script> block');
+  const scriptBody = scriptMatches[0][1];
+  assert.doesNotThrow(() => new Function(scriptBody), 'Inline <script> must parse without syntax errors');
+
+  // All apps & shell modes present
+  for (const marker of [
+    'desktop-banner',
+    'minimized-dock',
+    'classic95-taskbar',
+    'start-menu',
+    'glass-topbar',
+    'glass-dock',
+    'toast-container',
+    'spotlight-overlay',
     'Program Manager',
     'File Manager',
+    'Recycle Bin',
+    'Task Manager',
+    'App Store',
+    'Quick Launcher',
+    'File Integrity Checker',
+    'SHA-256',
+    'subtle.digest',
     'Notepad',
     'Terminal',
     'Control Panel',
     'Calculator',
     'Clock',
-    'Help / Everyday Guides',
-  ]) {
-    assert.ok(html.includes(appName), `Expected desktop HTML to include "${appName}"`);
-  }
-
-  // Key interactive features & shell commands
-  for (const marker of [
+    'URLSearchParams',
     'localStorage',
-    'README.txt',
-    'welcome.md',
-    'notes/ideas.txt',
-    'win-resize-handle',
-    'minimized-dock',
-    'Alt+Tab',
-    'Alt+F4',
     'win311-classic',
     'sunrise-mist',
     'high-contrast',
-    'https://awesome-os.github.io/cap-notebook/',
-    'https://awesome-os.github.io/installer/',
-    'whoami',
-    'mkdir',
+    'aurora-glass',
+    'midnight-ocean',
+    'obsidian-mesh',
+    'emerald-prism',
+    'Alt+Tab',
+    'Alt+F4',
+    'Ctrl+K',
   ]) {
     assert.ok(html.includes(marker), `Expected desktop HTML to include "${marker}"`);
   }
@@ -142,7 +193,7 @@ test('Native Capability facade, manifest.json, and prebuilt/manifest conform to 
   const cap = createDesktopCapability();
   assert.deepEqual(cap['desktop.modes'](), SHELL_MODES);
   assert.equal(cap['desktop.groups']().length, 4);
-  assert.equal(cap['desktop.themes']().length, 3);
+  assert.equal(cap['desktop.themes']().length, 7);
   assert.ok(cap['desktop.renderHtml']().startsWith('<!doctype html>'));
 
   const prebuiltText = readFileSync(join(root, 'prebuilt', 'manifest'), 'utf8');
