@@ -1,0 +1,12 @@
+# Release OCI layers for awesome-os/cap-desktop (data-only, SHA-256 pinned)
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t9c91c69f.b588c6eb.209ad2ab.0
+abi=9c91c69f
+signature=b588c6eb
+impl=209ad2ab
+version=0.0.0-t9c91c69f.b588c6eb.209ad2ab.0
+release=https://github.com/awesome-os/cap-desktop/releases/download/v0.0.0-t9c91c69f.b588c6eb.209ad2ab.0
+source_commit=0000000000000000000000000000000000000000
+win32_x86_64=b683c76aa5ba985440655226e3f0573ce894593a5feb67712c10b7ba840fee38
+linux_x86_64=b683c76aa5ba985440655226e3f0573ce894593a5feb67712c10b7ba840fee38
+linux_aarch64=b683c76aa5ba985440655226e3f0573ce894593a5feb67712c10b7ba840fee38
+darwin_arm64=b683c76aa5ba985440655226e3f0573ce894593a5feb67712c10b7ba840fee38

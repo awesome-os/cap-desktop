@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.cap-desktop",
+  "name": "Awesome-OS Desktop Shell Capability",
+  "version": "0.0.0-t9c91c69f.b588c6eb.209ad2ab.0",
+  "license": "Apache-2.0",
+  "author": "awesome-os",
+  "description": "Zero-dependency Phase 1 Windows 3.11 parity desktop shell (Program Manager, File Manager, Notepad, Terminal, Control Panel, Calculator, Clock) and static interactive HTML5 desktop portal for Awesome-OS.",
+  "kinds": [
+    "desktop",
+    "shell",
+    "ui"
+  ],
+  "isolation": "section",
+  "osCaps": [
+    "PROACTOR_NATIVE_IO"
+  ],
+  "provides": [
+    "desktop.modes",
+    "desktop.groups",
+    "desktop.themes",
+    "desktop.renderHtml"
+  ],
+  "requires": [
+    "io.github.awesome-os.cap-wm",
+    "io.github.awesome-os.cap-notebook"
+  ],
+  "entryPoints": {
+    "main": "src/index.mts",
+    "capability": "src/capability.mts"
+  },
+  "prebuilt": "prebuilt/manifest",
+  "triplet": {
+    "abi": "9c91c69f",
+    "signature": "b588c6eb",
+    "impl": "209ad2ab"
+  }
+}
