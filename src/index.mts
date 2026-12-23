@@ -540,6 +540,15 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
       user-select: none;
     }
 
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    awesome-os-nav {
+      flex: 0 0 auto;
+    }
+
     /* Theme glass polish */
     body[data-theme="sunrise-mist"] .win-frame,
     body[data-theme="aurora-glass"] .win-frame,
@@ -568,7 +577,8 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
     #desktop {
       position: relative;
       width: 100%;
-      height: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
       background: var(--desktop-bg);
       overflow: hidden;
     }
@@ -1564,6 +1574,7 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
   </style>
 </head>
 <body data-theme="${initialThemeId}" data-mode="${initialMode}">
+  <awesome-os-nav active="try" src="https://awesome-os.github.io/nav.json"></awesome-os-nav>
   <div id="desktop" aria-label="Awesome-OS Desktop Shell">
     <!-- Win3.11 Banner -->
     <div id="desktop-banner">
@@ -3443,6 +3454,7 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
       }
     })();
   </script>
+  <script src="https://awesome-os.github.io/nav.js" defer></script>
 </body>
 </html>
 `;
