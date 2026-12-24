@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.example.kiosk-demo",
+  "name": "Kiosk Demo Display",
+  "kind": "app",
+  "version": "0.0.0-t9c91c69f.b588c6eb.72b8839b.0",
+  "icon": "🖥️",
+  "description": "Standalone single-app kiosk display template that hides desktop chrome and auto-starts.",
+  "license": "Apache-2.0",
+  "entry": "sectium://apps/kiosk-demo/index.html",
+  "runtime": "sectium-surface",
+  "launchModes": ["kiosk", "standalone"],
+  "permissions": ["net", "storage"],
+  "slots": [
+    { "slot": "launcher.apps", "label": "Kiosk Demo", "priority": 300 }
+  ],
+  "defaultBounds": {
+    "width": 1280,
+    "height": 720
+  },
+  "singleInstance": true,
+  "kiosk": {
+    "hideChrome": true,
+    "autoStart": true,
+    "exitShortcut": "Ctrl+Shift+Q"
+  },
+  "category": "Kiosk"
+}

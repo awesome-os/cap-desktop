@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.example.status-widget",
+  "name": "Status Widget",
+  "kind": "widget",
+  "version": "0.0.0-t9c91c69f.b588c6eb.72b8839b.0",
+  "icon": "📡",
+  "description": "Minimal topbar and quick-settings widget template with zero required permissions.",
+  "license": "Apache-2.0",
+  "entry": "./widgets/status.mts",
+  "runtime": "inline",
+  "launchModes": ["window"],
+  "permissions": [],
+  "slots": [
+    { "slot": "topbar.right" },
+    { "slot": "quickSettings.tiles" }
+  ],
+  "category": "Utilities"
+}

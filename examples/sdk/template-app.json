@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.example.hello-app",
+  "name": "Hello App",
+  "kind": "app",
+  "version": "0.0.0-t9c91c69f.b588c6eb.72b8839b.0",
+  "icon": "👋",
+  "description": "Minimal third-party desktop app template supporting window and standalone modes.",
+  "license": "Apache-2.0",
+  "entry": "./app/index.html",
+  "runtime": "iframe-sandbox",
+  "launchModes": ["window", "standalone"],
+  "permissions": ["storage"],
+  "slots": [
+    { "slot": "desktop.icons", "label": "Hello App", "priority": 200 },
+    { "slot": "launcher.apps", "label": "Hello App", "priority": 200 }
+  ],
+  "defaultBounds": {
+    "width": 640,
+    "height": 420,
+    "minWidth": 320,
+    "minHeight": 240
+  },
+  "category": "Accessories"
+}

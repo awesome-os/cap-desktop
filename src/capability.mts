@@ -40,20 +40,64 @@ import {
   type RegistryStorageAdapter,
   type ResolvedSlotItem,
 } from './registry.mts';
+import {
+  DESKTOP_UI_ELEMENTS,
+  DESKTOP_UI_KIT,
+  DesktopRoot,
+  createDesktopVNode,
+  getUnifiedUiKitBrowserModule,
+  themeToCssVars,
+  type DesktopVNode,
+} from './ui-kit.mts';
+import {
+  ExtensionUnmountedError,
+  PermissionDeniedError,
+  createCapabilityBridge,
+  createExtensionHost,
+} from './sandbox.mts';
+import {
+  classifyTripletDrift,
+  createExtensionLifecycleManager,
+  inspectPermissions,
+  parseSemVerTriplet,
+  type TripletDrift,
+} from './lifecycle.mts';
+import {
+  BUILTIN_APP_MANIFESTS,
+  BUILTIN_APP_VERSION,
+  seedBuiltinApps,
+} from './builtins.mts';
 
 export {
+  BUILTIN_APP_MANIFESTS,
+  BUILTIN_APP_VERSION,
   DEFAULT_SHELL_MODE,
   DESKTOP_PERMISSIONS,
   DESKTOP_SLOTS,
   DESKTOP_THEMES,
+  DESKTOP_UI_ELEMENTS,
+  DESKTOP_UI_KIT,
+  DesktopRoot,
   EXTENSION_KINDS,
   EXTENSION_RUNTIMES,
+  ExtensionUnmountedError,
   LAUNCH_MODES,
   PROGRAM_GROUPS,
+  PermissionDeniedError,
   SHELL_MODES,
+  classifyTripletDrift,
+  createCapabilityBridge,
   createDesktopExtensionRegistry,
+  createDesktopVNode,
+  createExtensionHost,
+  createExtensionLifecycleManager,
   createMemoryStorageAdapter,
+  getUnifiedUiKitBrowserModule,
+  inspectPermissions,
+  parseSemVerTriplet,
   renderDesktopHtml,
+  seedBuiltinApps,
+  themeToCssVars,
   validateDesktopExtensionManifest,
   type DesktopExtensionManifest,
   type DesktopExtensionRegistry,
@@ -61,6 +105,7 @@ export {
   type DesktopRenderOptions,
   type DesktopSlot,
   type DesktopTheme,
+  type DesktopVNode,
   type ExtensionKind,
   type ExtensionRuntime,
   type InstalledExtensionRecord,
@@ -71,6 +116,7 @@ export {
   type RegistryStorageAdapter,
   type ResolvedSlotItem,
   type ShellMode,
+  type TripletDrift,
 };
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -92,5 +138,10 @@ export function createDesktopCapability() {
       readonly storage?: RegistryStorageAdapter;
       readonly seed?: readonly DesktopExtensionManifest[];
     }) => createDesktopExtensionRegistry(options),
+    'desktop.uiKit': () => DESKTOP_UI_KIT,
+    'desktop.createHost': () => createExtensionHost(),
+    'desktop.createLifecycle': (registry: DesktopExtensionRegistry) =>
+      createExtensionLifecycleManager(registry),
+    'desktop.builtins': () => BUILTIN_APP_MANIFESTS,
   };
 }

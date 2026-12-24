@@ -7,10 +7,14 @@
     ".": "./src/index.mts",
     "./capability": "./src/capability.mts",
     "./manifest": "./src/manifest.mts",
-    "./registry": "./src/registry.mts"
+    "./registry": "./src/registry.mts",
+    "./ui-kit": "./src/ui-kit.mts",
+    "./sandbox": "./src/sandbox.mts",
+    "./lifecycle": "./src/lifecycle.mts",
+    "./builtins": "./src/builtins.mts"
   },
   "scripts": {
-    "test": "node --test tests/desktop.test.mts tests/extension-registry.test.mts",
+    "test": "node --test tests/desktop.test.mts tests/extension-registry.test.mts tests/ui-kit.test.mts tests/sandbox.test.mts tests/lifecycle.test.mts tests/builtins-and-sdk.test.mts",
     "build:prebuilt": "node scripts/build-prebuilt.mts --pack",
     "build:pages": "node scripts/build-pages.mts"
   },
