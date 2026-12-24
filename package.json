@@ -5,10 +5,12 @@
   "description": "Awesome-OS Desktop Shell Capability — starting with clean Windows 3.11 parity (Program Manager, File Manager, Notepad, Terminal, Control Panel, Calculator, Clock) and evolving to Liquid Glass",
   "exports": {
     ".": "./src/index.mts",
-    "./capability": "./src/capability.mts"
+    "./capability": "./src/capability.mts",
+    "./manifest": "./src/manifest.mts",
+    "./registry": "./src/registry.mts"
   },
   "scripts": {
-    "test": "node --test tests/desktop.test.mts",
+    "test": "node --test tests/desktop.test.mts tests/extension-registry.test.mts",
     "build:prebuilt": "node scripts/build-prebuilt.mts --pack",
     "build:pages": "node scripts/build-pages.mts"
   },
