@@ -120,6 +120,42 @@ export const CAPABILITY_STORE_CATALOG: readonly StorePortalItem[] = [
     repoUrl: 'https://github.com/awesome-os/installer',
     description: 'One-stop web installer to set up Awesome-OS on your device with clear, friendly steps.',
   },
+  {
+    id: 'infra',
+    name: 'Org Graph & Identity',
+    icon: '🕸️',
+    category: 'Live Ecosystem & Tooling',
+    url: 'https://awesome-os.github.io/infra/',
+    repoUrl: 'https://github.com/awesome-os/infra',
+    description: 'Explore the live Awesome-OS organization graph, repository relationships, and identity map.',
+  },
+  {
+    id: 'capability-registry',
+    name: 'Capability Registry',
+    icon: '📇',
+    category: 'Live Ecosystem & Tooling',
+    url: 'https://awesome-os.github.io/capability-registry/',
+    repoUrl: 'https://github.com/awesome-os/capability-registry',
+    description: 'Browse the public catalog of Awesome-OS capabilities, versions, and compatibility metadata.',
+  },
+  {
+    id: 'cap-uv-arena',
+    name: 'UV Arena (WASI + C11)',
+    icon: '🧪',
+    category: 'Live Ecosystem & Tooling',
+    url: 'https://github.com/awesome-os/cap-uv-arena',
+    repoUrl: 'https://github.com/awesome-os/cap-uv-arena',
+    description: 'Zero-dependency C11 and WASI arena allocator capability for fast, predictable memory lifetimes.',
+  },
+  {
+    id: 'cap-b8g-wasi-web',
+    name: 'B8G WASI Web Host',
+    icon: '🧩',
+    category: 'Live Ecosystem & Tooling',
+    url: 'https://github.com/awesome-os/cap-b8g-wasi-web',
+    repoUrl: 'https://github.com/awesome-os/cap-b8g-wasi-web',
+    description: 'Lightweight browser host for running WASI web modules directly inside Awesome-OS.',
+  },
 ] as const;
 
 export const PROGRAM_GROUPS: readonly ProgramGroup[] = [
@@ -280,6 +316,54 @@ export const PROGRAM_GROUPS: readonly ProgramGroup[] = [
         kind: 'info',
         target: 'cap-noqtis',
         description: 'Post-quantum cryptographic & forensic verification capability (awesome-os/cap-noqtis).',
+      },
+    ],
+  },
+  {
+    id: 'live-ecosystem',
+    title: 'Live Ecosystem & Tooling',
+    icon: '🌐',
+    description: 'Live Awesome-OS web portals, registries, WASI runtimes, and interactive notebooks.',
+    items: [
+      {
+        id: 'org-graph-identity',
+        label: 'Org Graph & Identity',
+        icon: '🕸️',
+        kind: 'link',
+        target: 'https://awesome-os.github.io/infra/',
+        description: 'Explore the live Awesome-OS organization graph and identity map.',
+      },
+      {
+        id: 'capability-registry-link',
+        label: 'Capability Registry',
+        icon: '📇',
+        kind: 'link',
+        target: 'https://awesome-os.github.io/capability-registry/',
+        description: 'Browse the Awesome-OS Capability Registry portal.',
+      },
+      {
+        id: 'cap-uv-arena-link',
+        label: 'UV Arena (WASI + C11)',
+        icon: '🧪',
+        kind: 'link',
+        target: 'https://github.com/awesome-os/cap-uv-arena',
+        description: 'Open the UV Arena (WASI + C11) repository on GitHub.',
+      },
+      {
+        id: 'cap-b8g-wasi-web-link',
+        label: 'B8G WASI Web Host',
+        icon: '🧩',
+        kind: 'link',
+        target: 'https://github.com/awesome-os/cap-b8g-wasi-web',
+        description: 'Open the B8G WASI Web Host repository on GitHub.',
+      },
+      {
+        id: 'stealify-notebooks-link',
+        label: 'Stealify Notebooks',
+        icon: '📓',
+        kind: 'link',
+        target: 'https://awesome-os.github.io/cap-notebook/',
+        description: 'Open Stealify Notebooks and Awesome-OS Everyday Guides.',
       },
     ],
   },
@@ -2063,8 +2147,17 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
             label: 'Everyday Guides',
             items: [
               { icon: '❓', label: 'Help / Guides', run: () => openHelp() },
-              { icon: '📓', label: 'Notebooks Portal', run: () => window.open(CONFIG.links.notebookUrl, '_blank', 'noopener') },
-              { icon: '💿', label: 'Installer Portal', run: () => window.open(CONFIG.links.installerUrl, '_blank', 'noopener') },
+              { icon: '📓', label: 'Stealify Notebooks', run: () => openPortalWindow({ title: 'Stealify Notebooks', icon: '📓', url: CONFIG.links.notebookUrl, description: 'Interactive guides and readable notebooks for Awesome-OS.' }) },
+              { icon: '💿', label: 'Installer Portal', run: () => openPortalWindow({ title: 'Web Installer', icon: '💿', url: CONFIG.links.installerUrl, description: 'One-stop web installer to set up Awesome-OS on your device.' }) },
+            ],
+          },
+          {
+            label: 'Live Ecosystem & Tooling',
+            items: [
+              { icon: '🕸️', label: 'Org Graph & Identity', run: () => openPortalWindow({ title: 'Org Graph & Identity', icon: '🕸️', url: 'https://awesome-os.github.io/infra/', description: 'Live Awesome-OS organization graph and identity map.' }) },
+              { icon: '📇', label: 'Capability Registry', run: () => openPortalWindow({ title: 'Capability Registry', icon: '📇', url: 'https://awesome-os.github.io/capability-registry/', description: 'Browse the public catalog of Awesome-OS capabilities.' }) },
+              { icon: '🧪', label: 'UV Arena (WASI + C11)', run: () => openPortalWindow({ title: 'UV Arena (WASI + C11)', icon: '🧪', url: 'https://github.com/awesome-os/cap-uv-arena', description: 'Zero-dependency C11 and WASI arena allocator capability.' }) },
+              { icon: '🧩', label: 'B8G WASI Web Host', run: () => openPortalWindow({ title: 'B8G WASI Web Host', icon: '🧩', url: 'https://github.com/awesome-os/cap-b8g-wasi-web', description: 'Lightweight browser host for WASI web modules.' }) },
             ],
           },
           {
@@ -2358,7 +2451,7 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
             title: s.name,
             sub: s.description,
             kind: 'Portal',
-            run: () => window.open(s.url, '_blank', 'noopener'),
+            run: () => openPortalWindow({ title: s.name, icon: s.icon, url: s.url, description: s.description }),
           });
         }
         return list;
@@ -2490,9 +2583,136 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
         win.body.appendChild(grid);
       }
 
+      function isEmbeddablePortalUrl(url) {
+        try {
+          const parsed = new URL(url);
+          if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+          const host = parsed.hostname.toLowerCase();
+          if (host === 'github.com' || host.endsWith('.github.com')) return false;
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function openPortalWindow(opts) {
+        const url = String(opts.url || '');
+        const title = String(opts.title || url || 'Portal');
+        const icon = opts.icon || '🌐';
+        const description = opts.description || 'External Awesome-OS portal.';
+        const winId = 'portal-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const embeddable = isEmbeddablePortalUrl(url);
+
+        const win = createWindow({
+          id: winId,
+          title,
+          icon,
+          left: 84,
+          top: 52,
+          width: Math.min(780, window.innerWidth - 60),
+          height: Math.min(520, window.innerHeight - 110),
+          status: embeddable ? 'Preview loaded — use Open in New Tab ↗ if blocked by browser' : 'Direct external link (embedding disabled by host)',
+        });
+
+        const wrap = document.createElement('div');
+        wrap.className = 'fm-wrap';
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'win-toolbar';
+
+        const urlLabel = document.createElement('span');
+        urlLabel.style.flex = '1';
+        urlLabel.style.minWidth = '0';
+        urlLabel.style.overflow = 'hidden';
+        urlLabel.style.textOverflow = 'ellipsis';
+        urlLabel.style.whiteSpace = 'nowrap';
+        urlLabel.style.fontFamily = 'var(--mono-font)';
+        urlLabel.style.fontSize = '11px';
+        urlLabel.title = url;
+        urlLabel.textContent = url;
+        toolbar.appendChild(urlLabel);
+
+        const openNewTab = document.createElement('a');
+        openNewTab.className = 'ui-btn';
+        openNewTab.style.textDecoration = 'none';
+        openNewTab.style.whiteSpace = 'nowrap';
+        openNewTab.href = url;
+        openNewTab.target = '_blank';
+        openNewTab.rel = 'noopener noreferrer';
+        openNewTab.textContent = 'Open in New Tab ↗';
+
+        if (embeddable) {
+          const reloadBtn = document.createElement('button');
+          reloadBtn.type = 'button';
+          reloadBtn.textContent = 'Reload';
+          const iframe = document.createElement('iframe');
+          iframe.src = url;
+          iframe.title = title;
+          iframe.style.flex = '1';
+          iframe.style.width = '100%';
+          iframe.style.border = 'none';
+          iframe.style.background = '#ffffff';
+          iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
+          iframe.setAttribute('referrerpolicy', 'no-referrer');
+          iframe.loading = 'lazy';
+          reloadBtn.onclick = () => {
+            iframe.src = url;
+            win.setStatus('Reloading ' + url);
+          };
+          toolbar.appendChild(reloadBtn);
+          toolbar.appendChild(openNewTab);
+
+          const note = document.createElement('div');
+          note.style.padding = '5px 8px';
+          note.style.fontSize = '11px';
+          note.style.borderBottom = '1px solid var(--border-dark)';
+          note.style.background = 'var(--chrome-bg)';
+          note.innerHTML = 'If this page appears blank or refuses to load inside the desktop frame, click <strong>Open in New Tab ↗</strong>.';
+
+          wrap.appendChild(toolbar);
+          wrap.appendChild(note);
+          wrap.appendChild(iframe);
+        } else {
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.textContent = 'Copy URL';
+          copyBtn.onclick = () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(
+                () => showToast('Copied URL', url),
+                () => showToast('Copy unavailable', 'Use Open in New Tab ↗ instead.'),
+              );
+            } else {
+              showToast('Copy unavailable', 'Use Open in New Tab ↗ instead.');
+            }
+          };
+          toolbar.appendChild(copyBtn);
+          toolbar.appendChild(openNewTab);
+
+          const card = document.createElement('div');
+          card.className = 'help-wrap';
+          card.innerHTML =
+            '<h2>' + icon + ' ' + escapeText(title) + '</h2>' +
+            '<p>' + escapeText(description) + '</p>' +
+            '<p>This site does not allow embedding inside an iframe (for example, GitHub sends frame-blocking security headers). Open it directly in a new tab:</p>' +
+            '<p><a class="ui-btn" style="text-decoration:none;display:inline-block;" href="' + escapeText(url) + '" target="_blank" rel="noopener noreferrer">Open in New Tab ↗</a></p>';
+
+          wrap.appendChild(toolbar);
+          wrap.appendChild(card);
+        }
+
+        win.body.innerHTML = '';
+        win.body.appendChild(wrap);
+      }
+
       function launchProgramItem(item) {
         if (item.kind === 'link') {
-          window.open(item.target, '_blank', 'noopener');
+          openPortalWindow({
+            title: item.label,
+            icon: item.icon,
+            url: item.target,
+            description: item.description,
+          });
           return;
         }
         if (item.kind === 'info') {
@@ -2672,7 +2892,6 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
           width: 520,
           height: 360,
           status: 'Ready',
-          onReuse() { if (filePath) loadFileIntoNotepad(filePath); },
         });
 
         let textarea = win.body.querySelector('textarea');
@@ -2769,7 +2988,7 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
 
         const inputRow = document.createElement('div');
         inputRow.className = 'term-input-row';
-        inputRow.innerHTML = '<span class="term-prompt">A:\\&gt;</span><input type="text" class="term-input" autocomplete="off" aria-label="Terminal command" />';
+        inputRow.innerHTML = '<span class="term-prompt">A:\\\\&gt;</span><input type="text" class="term-input" autocomplete="off" aria-label="Terminal command" />';
         const input = inputRow.querySelector('.term-input');
 
         wrap.appendChild(output);
@@ -3289,7 +3508,7 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
         const wrap = document.createElement('div');
         wrap.className = 'app-pad';
         wrap.innerHTML =
-          '<div style="font-size:12px;opacity:0.88;">Discover live Awesome-OS tools and guides. Click any app card to open its portal directly in a new tab.</div>';
+          '<div style="font-size:12px;opacity:0.88;">Discover live Awesome-OS tools and guides. Preview embeddable web portals inside the desktop or open any app in a new tab.</div>';
 
         const grid = document.createElement('div');
         grid.className = 'store-grid';
@@ -3302,16 +3521,33 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
             '<strong>' + escapeText(item.name) + '</strong>' +
             '<div style="font-size:10px;opacity:0.7;text-transform:uppercase;">' + escapeText(item.category) + '</div>' +
             '<div style="font-size:11px;line-height:1.4;flex:1;">' + escapeText(item.description) + '</div>';
+          const actions = document.createElement('div');
+          actions.style.display = 'flex';
+          actions.style.gap = '4px';
+          actions.style.marginTop = '4px';
+          const previewBtn = document.createElement('button');
+          previewBtn.type = 'button';
+          previewBtn.className = 'ui-btn';
+          previewBtn.style.flex = '1';
+          previewBtn.textContent = isEmbeddablePortalUrl(item.url) ? 'Preview' : 'Details';
+          previewBtn.onclick = () => openPortalWindow({
+            title: item.name,
+            icon: item.icon,
+            url: item.url,
+            description: item.description,
+          });
           const openBtn = document.createElement('a');
           openBtn.className = 'ui-btn';
           openBtn.style.textDecoration = 'none';
           openBtn.style.textAlign = 'center';
-          openBtn.style.marginTop = '4px';
+          openBtn.style.whiteSpace = 'nowrap';
           openBtn.href = item.url;
           openBtn.target = '_blank';
-          openBtn.rel = 'noopener';
-          openBtn.textContent = 'Open Portal ↗';
-          card.appendChild(openBtn);
+          openBtn.rel = 'noopener noreferrer';
+          openBtn.textContent = 'Open in New Tab ↗';
+          actions.appendChild(previewBtn);
+          actions.appendChild(openBtn);
+          card.appendChild(actions);
           grid.appendChild(card);
         }
 
