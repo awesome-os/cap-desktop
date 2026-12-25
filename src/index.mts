@@ -636,6 +636,29 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
       border-radius: 10px;
     }
 
+    /* Standalone kiosk mode (?mode=kiosk&app=<id>) */
+    body[data-kiosk="true"] #desktop-banner,
+    body[data-kiosk="true"] #minimized-dock,
+    body[data-kiosk="true"] #classic95-taskbar,
+    body[data-kiosk="true"] #start-menu,
+    body[data-kiosk="true"] #glass-topbar,
+    body[data-kiosk="true"] #glass-dock,
+    body[data-kiosk="true"] #desktop-icons {
+      display: none !important;
+    }
+    body[data-kiosk="true"] .win-frame.active {
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    body[data-kiosk="true"] .win-frame.active .win-titlebar {
+      border-radius: 0 !important;
+    }
+
     /* Win3.11 Top Mode Indicator Strip */
     #desktop-banner {
       position: absolute;
@@ -1738,6 +1761,17 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
           if (m && CONFIG.shellModes.includes(m)) return m;
         } catch {}
         return null;
+      }
+
+      function getKioskConfig() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('mode') === 'kiosk') {
+            const app = (params.get('app') || 'notepad').trim().toLowerCase();
+            return { enabled: true, app: app || 'notepad' };
+          }
+        } catch {}
+        return { enabled: false, app: 'notepad' };
       }
 
       function loadPrefs() {
@@ -3446,11 +3480,34 @@ export function renderDesktopHtml(options: DesktopRenderOptions = {}): string {
           '</div>';
       }
 
+      const kioskConfig = getKioskConfig();
       applyPrefs();
       renderShellBars();
-      openProgramManager();
-      if (prefs.mode === 'modern-glass') {
-        showToast('Liquid Glass Ready', 'Use top workspaces 1–5 or press Ctrl+K to search.');
+      if (kioskConfig.enabled) {
+        document.body.setAttribute('data-kiosk', 'true');
+        const kioskTargets = {
+          'file-manager': openFileManager,
+          'notepad': openNotepad,
+          'terminal': openTerminal,
+          'control-panel': openControlPanel,
+          'calculator': openCalculator,
+          'clock': openClock,
+          'help': openHelp,
+          'recycle-bin': openRecycleBin,
+          'task-manager': openTaskManager,
+          'capability-store': openCapabilityStore,
+          'spotlight': openSpotlight,
+          'file-integrity': openFileIntegrity,
+        };
+        const launcher = Object.prototype.hasOwnProperty.call(kioskTargets, kioskConfig.app)
+          ? kioskTargets[kioskConfig.app]
+          : openNotepad;
+        launcher();
+      } else {
+        openProgramManager();
+        if (prefs.mode === 'modern-glass') {
+          showToast('Liquid Glass Ready', 'Use top workspaces 1–5 or press Ctrl+K to search.');
+        }
       }
     })();
   </script>

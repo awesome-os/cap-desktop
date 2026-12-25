@@ -201,3 +201,29 @@ test('Native Capability facade, manifest.json, and prebuilt/manifest conform to 
   assert.match(prebuiltText, /^signature=[a-f0-9]{8}$/m);
   assert.match(prebuiltText, /^impl=[a-f0-9]{8}$/m);
 });
+
+test('renderDesktopHtml supports standalone ?mode=kiosk&app=<id> mode', () => {
+  const html = renderDesktopHtml();
+
+  const scriptMatches = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.equal(scriptMatches.length, 1);
+  assert.doesNotThrow(() => new Function(scriptMatches[0][1]));
+
+  for (const marker of [
+    'data-kiosk',
+    'body[data-kiosk="true"] #desktop-banner',
+    'body[data-kiosk="true"] #minimized-dock',
+    'body[data-kiosk="true"] #classic95-taskbar',
+    'body[data-kiosk="true"] #start-menu',
+    'body[data-kiosk="true"] #glass-topbar',
+    'body[data-kiosk="true"] #glass-dock',
+    'body[data-kiosk="true"] #desktop-icons',
+    'width: 100vw !important;',
+    'height: 100vh !important;',
+    "params.get('mode') === 'kiosk'",
+    "params.get('app')",
+    "document.body.setAttribute('data-kiosk', 'true')",
+  ]) {
+    assert.ok(html.includes(marker), `Expected kiosk HTML to include "${marker}"`);
+  }
+});
