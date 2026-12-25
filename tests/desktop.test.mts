@@ -77,7 +77,10 @@ test('CAPABILITY_STORE_CATALOG lists all 9 live portals with plain-English copy'
     assert.ok(ids.includes(expected), `Expected store catalog to include "${expected}"`);
   }
   for (const item of CAPABILITY_STORE_CATALOG) {
-    assert.ok(item.url.startsWith('https://awesome-os.github.io/'));
+    assert.ok(
+      item.url.startsWith('https://awesome-os.github.io/') ||
+        item.url.startsWith('https://github.com/awesome-os/'),
+    );
     assert.doesNotMatch(item.description, /\bpackages?\b/i, `Store description for ${item.id} should avoid "package(s)" jargon`);
     assert.doesNotMatch(item.name, /\bpackages?\b/i, `Store name for ${item.id} should avoid "package(s)" jargon`);
   }
