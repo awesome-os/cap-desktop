@@ -36,6 +36,166 @@ export const DESKTOP_UI_ELEMENTS = [
 
 export type DesktopUiElementName = (typeof DESKTOP_UI_ELEMENTS)[number];
 
+export type UiRenderBackend =
+  | 'dom-css'
+  | 'react-native-ugdf'
+  | 'cap-skia'
+  | 'cap-dawn';
+
+export const UI_RENDER_BACKENDS = [
+  'dom-css',
+  'react-native-ugdf',
+  'cap-skia',
+  'cap-dawn',
+] as const satisfies readonly UiRenderBackend[];
+
+export type UiElementUrn = `urn:b8g:ui:${string}`;
+
+export interface UiElementRegistryEntry {
+  readonly id: string;
+  readonly urn: UiElementUrn;
+  readonly tagName: string;
+  readonly renderBackends: readonly UiRenderBackend[];
+  readonly themeTokens: readonly string[];
+}
+
+export function toUiElementId(name: DesktopUiElementName): string {
+  return name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+}
+
+export function getUiElementUrn(nameOrId: DesktopUiElementName | string): UiElementUrn {
+  const id = (DESKTOP_UI_ELEMENTS as readonly string[]).includes(nameOrId)
+    ? toUiElementId(nameOrId as DesktopUiElementName)
+    : nameOrId.toLowerCase();
+  return `urn:b8g:ui:${id}`;
+}
+
+export const UI_ELEMENT_REGISTRY: Readonly<
+  Record<DesktopUiElementName, UiElementRegistryEntry>
+> = {
+  DesktopRoot: {
+    id: 'desktop-root',
+    urn: 'urn:b8g:ui:desktop-root',
+    tagName: 'osmium-desktop-root',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-theme-id', '--osm-desktop-bg', '--osm-text'],
+  },
+  TopBar: {
+    id: 'top-bar',
+    urn: 'urn:b8g:ui:top-bar',
+    tagName: 'osmium-topbar',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-chrome-bg', '--osm-text', '--osm-border-dark'],
+  },
+  Dock: {
+    id: 'dock',
+    urn: 'urn:b8g:ui:dock',
+    tagName: 'osmium-dock',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-chrome-bg', '--osm-text', '--osm-border-light'],
+  },
+  WindowFrame: {
+    id: 'window-frame',
+    urn: 'urn:b8g:ui:window-frame',
+    tagName: 'osmium-window-frame',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: [
+      '--osm-surface-bg',
+      '--osm-text',
+      '--osm-titlebar-active-bg',
+      '--osm-titlebar-active-text',
+      '--osm-titlebar-inactive-bg',
+      '--osm-titlebar-inactive-text',
+      '--osm-border-dark',
+      '--osm-border-shadow',
+    ],
+  },
+  WidgetSlot: {
+    id: 'widget-slot',
+    urn: 'urn:b8g:ui:widget-slot',
+    tagName: 'osmium-widget-slot',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-text'],
+  },
+  TrayItem: {
+    id: 'tray-item',
+    urn: 'urn:b8g:ui:tray-item',
+    tagName: 'osmium-tray-item',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-text', '--osm-accent'],
+  },
+  IconGrid: {
+    id: 'icon-grid',
+    urn: 'urn:b8g:ui:icon-grid',
+    tagName: 'osmium-icon-grid',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-desktop-bg', '--osm-text', '--osm-accent'],
+  },
+  Launcher: {
+    id: 'launcher',
+    urn: 'urn:b8g:ui:launcher',
+    tagName: 'osmium-launcher',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-surface-bg', '--osm-text', '--osm-muted-text', '--osm-accent', '--osm-border-shadow'],
+  },
+  MenuBar: {
+    id: 'menu-bar',
+    urn: 'urn:b8g:ui:menu-bar',
+    tagName: 'osmium-menu-bar',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-chrome-bg', '--osm-text', '--osm-border-dark', '--osm-accent'],
+  },
+  ContextMenu: {
+    id: 'context-menu',
+    urn: 'urn:b8g:ui:context-menu',
+    tagName: 'osmium-context-menu',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-surface-bg', '--osm-text', '--osm-border-dark', '--osm-border-shadow', '--osm-accent'],
+  },
+  SplitPane: {
+    id: 'split-pane',
+    urn: 'urn:b8g:ui:split-pane',
+    tagName: 'osmium-split-pane',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-border-light', '--osm-border-dark'],
+  },
+  TabBar: {
+    id: 'tab-bar',
+    urn: 'urn:b8g:ui:tab-bar',
+    tagName: 'osmium-tab-bar',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-chrome-bg', '--osm-surface-bg', '--osm-text', '--osm-muted-text', '--osm-accent'],
+  },
+  Dialog: {
+    id: 'dialog',
+    urn: 'urn:b8g:ui:dialog',
+    tagName: 'osmium-dialog',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: [
+      '--osm-surface-bg',
+      '--osm-text',
+      '--osm-titlebar-active-bg',
+      '--osm-titlebar-active-text',
+      '--osm-border-dark',
+      '--osm-border-shadow',
+    ],
+  },
+  NotificationToast: {
+    id: 'notification-toast',
+    urn: 'urn:b8g:ui:notification-toast',
+    tagName: 'osmium-notification-toast',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-surface-bg', '--osm-text', '--osm-muted-text', '--osm-accent', '--osm-border-shadow'],
+  },
+  SettingsSection: {
+    id: 'settings-section',
+    urn: 'urn:b8g:ui:settings-section',
+    tagName: 'osmium-settings-section',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-surface-bg', '--osm-text', '--osm-muted-text', '--osm-border-light', '--osm-border-dark'],
+  },
+} as const;
+
 export type DesktopVNodeChild =
   | DesktopVNode
   | string

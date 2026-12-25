@@ -17,10 +17,13 @@ import {
   TabBar,
   TopBar,
   TrayItem,
+  UI_ELEMENT_REGISTRY,
   WidgetSlot,
   WindowFrame,
+  getUiElementUrn,
   getUnifiedUiKitBrowserModule,
   themeToCssVars,
+  toUiElementId,
   type DesktopVNode,
 } from '../src/ui-kit.mts';
 
@@ -166,4 +169,42 @@ test('getUnifiedUiKitBrowserModule returns syntactically valid ES module registe
     input: source,
     stdio: 'pipe',
   });
+});
+
+test('UI_ELEMENT_REGISTRY indexes all 15 elements with unique urn:b8g:ui:* entries', () => {
+  const keys = Object.keys(UI_ELEMENT_REGISTRY);
+  assert.equal(keys.length, 15);
+  assert.deepEqual(keys, [...DESKTOP_UI_ELEMENTS]);
+
+  const urns = new Set<string>();
+  const ids = new Set<string>();
+  const tags = new Set<string>();
+
+  for (const name of DESKTOP_UI_ELEMENTS) {
+    const entry = UI_ELEMENT_REGISTRY[name];
+    assert.ok(entry, `Missing registry entry for ${name}`);
+    assert.equal(entry.id, toUiElementId(name));
+    assert.equal(entry.urn, `urn:b8g:ui:${entry.id}`);
+    assert.equal(getUiElementUrn(name), entry.urn);
+    assert.equal(getUiElementUrn(entry.id), entry.urn);
+    assert.ok(entry.urn.startsWith('urn:b8g:ui:'));
+    assert.ok(entry.tagName.startsWith('osmium-'));
+    assert.deepEqual(entry.renderBackends, [
+      'dom-css',
+      'react-native-ugdf',
+      'cap-skia',
+      'cap-dawn',
+    ]);
+    assert.ok(entry.themeTokens.length > 0);
+    assert.ok(entry.themeTokens.every((t) => t.startsWith('--osm-')));
+
+    assert.equal(urns.has(entry.urn), false, `Duplicate URN: ${entry.urn}`);
+    assert.equal(ids.has(entry.id), false, `Duplicate id: ${entry.id}`);
+    assert.equal(tags.has(entry.tagName), false, `Duplicate tagName: ${entry.tagName}`);
+    urns.add(entry.urn);
+    ids.add(entry.id);
+    tags.add(entry.tagName);
+  }
+
+  assert.equal(urns.size, 15);
 });
