@@ -8,10 +8,14 @@ import {
   DesktopRoot,
   Dialog,
   Dock,
+  GitGraph,
   IconGrid,
+  IssueList,
   Launcher,
   MenuBar,
+  NotebookPreview,
   NotificationToast,
+  OrgTree,
   SectiumSurface,
   SettingsSection,
   SplitPane,
@@ -45,12 +49,16 @@ const EXPECTED_ELEMENTS = [
   'NotificationToast',
   'SettingsSection',
   'SectiumSurface',
+  'GitGraph',
+  'OrgTree',
+  'IssueList',
+  'NotebookPreview',
 ] as const;
 
 const THEME = DESKTOP_THEMES[0];
 
-test('DESKTOP_UI_ELEMENTS and factory functions cover all 16 unified elements', () => {
-  assert.equal(DESKTOP_UI_ELEMENTS.length, 16);
+test('DESKTOP_UI_ELEMENTS and factory functions cover all 20 unified elements', () => {
+  assert.equal(DESKTOP_UI_ELEMENTS.length, 20);
   assert.deepEqual([...DESKTOP_UI_ELEMENTS], [...EXPECTED_ELEMENTS]);
 
   for (const name of EXPECTED_ELEMENTS) {
@@ -78,6 +86,10 @@ test('DESKTOP_UI_ELEMENTS and factory functions cover all 16 unified elements', 
     NotificationToast({ title: 'Saved', message: 'File written.', severity: 'success' }),
     SettingsSection({ title: 'Appearance' }),
     sectium,
+    GitGraph({ repo: 'awesome-os/cap-desktop', branch: 'main' }),
+    OrgTree({ org: 'awesome-os' }),
+    IssueList({ state: 'open' }),
+    NotebookPreview({ notebookPath: 'guide.ipynb' }),
   ];
 
   assert.deepEqual(
@@ -177,9 +189,9 @@ test('getUnifiedUiKitBrowserModule returns syntactically valid ES module registe
   });
 });
 
-test('UI_ELEMENT_REGISTRY indexes all 16 elements with unique urn:b8g:ui:* entries', () => {
+test('UI_ELEMENT_REGISTRY indexes all 20 elements with unique urn:b8g:ui:* entries', () => {
   const keys = Object.keys(UI_ELEMENT_REGISTRY);
-  assert.equal(keys.length, 16);
+  assert.equal(keys.length, 20);
   assert.deepEqual(keys, [...DESKTOP_UI_ELEMENTS]);
 
   const urns = new Set<string>();
@@ -212,5 +224,5 @@ test('UI_ELEMENT_REGISTRY indexes all 16 elements with unique urn:b8g:ui:* entri
     tags.add(entry.tagName);
   }
 
-  assert.equal(urns.size, 16);
+  assert.equal(urns.size, 20);
 });

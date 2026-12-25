@@ -3,7 +3,7 @@
  * @description Unified Desktop UI Kit for `cap-desktop`.
  *
  * Provides a single zero-dependency virtual node contract (`DesktopVNode`),
- * element factories for all 16 unified desktop primitives (usable by both
+ * element factories for all 20 unified desktop primitives (usable by both
  * React-UGDF reconcilers and custom element renderers), the `--osm-*` CSS
  * custom property theme contract, full-bleed single-app kiosk mode in
  * `DesktopRoot`, and a self-contained browser ES module registering core
@@ -33,6 +33,10 @@ export const DESKTOP_UI_ELEMENTS = [
   'NotificationToast',
   'SettingsSection',
   'SectiumSurface',
+  'GitGraph',
+  'OrgTree',
+  'IssueList',
+  'NotebookPreview',
 ] as const;
 
 export type DesktopUiElementName = (typeof DESKTOP_UI_ELEMENTS)[number];
@@ -202,6 +206,34 @@ export const UI_ELEMENT_REGISTRY: Readonly<
     renderBackends: UI_RENDER_BACKENDS,
     themeTokens: ['--osm-surface-bg', '--osm-text', '--osm-border-dark', '--osm-accent'],
   },
+  GitGraph: {
+    id: 'git-graph',
+    urn: 'urn:b8g:ui:git-graph',
+    tagName: 'osmium-git-graph',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-surface-bg', '--osm-text', '--osm-muted-text', '--osm-border-dark', '--osm-accent'],
+  },
+  OrgTree: {
+    id: 'org-tree',
+    urn: 'urn:b8g:ui:org-tree',
+    tagName: 'osmium-org-tree',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-surface-bg', '--osm-text', '--osm-muted-text', '--osm-border-light', '--osm-accent'],
+  },
+  IssueList: {
+    id: 'issue-list',
+    urn: 'urn:b8g:ui:issue-list',
+    tagName: 'osmium-issue-list',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-surface-bg', '--osm-text', '--osm-muted-text', '--osm-border-dark', '--osm-accent'],
+  },
+  NotebookPreview: {
+    id: 'notebook-preview',
+    urn: 'urn:b8g:ui:notebook-preview',
+    tagName: 'osmium-notebook-preview',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-surface-bg', '--osm-text', '--osm-muted-text', '--osm-border-dark', '--osm-accent'],
+  },
 } as const;
 
 export type DesktopVNodeChild =
@@ -318,6 +350,27 @@ export interface SettingsSectionProps extends BaseElementProps {
 export interface SectiumSurfaceProps extends BaseElementProps {
   readonly protocol?: string;
   readonly surfaceId?: string;
+}
+
+export interface GitGraphProps extends BaseElementProps {
+  readonly repo?: string;
+  readonly branch?: string;
+  readonly compact?: boolean;
+}
+
+export interface OrgTreeProps extends BaseElementProps {
+  readonly org?: string;
+  readonly expandedIds?: readonly string[];
+}
+
+export interface IssueListProps extends BaseElementProps {
+  readonly state?: 'open' | 'closed' | 'all';
+  readonly labels?: readonly string[];
+}
+
+export interface NotebookPreviewProps extends BaseElementProps {
+  readonly notebookPath?: string;
+  readonly readOnly?: boolean;
 }
 
 /**
@@ -594,6 +647,42 @@ export function SectiumSurface(
   );
 }
 
+export function GitGraph(
+  props: GitGraphProps = {},
+  ...children: DesktopVNodeChild[]
+): DesktopVNode {
+  return createDesktopVNode('GitGraph', { role: 'region', ...props }, ...children);
+}
+
+export function OrgTree(
+  props: OrgTreeProps = {},
+  ...children: DesktopVNodeChild[]
+): DesktopVNode {
+  return createDesktopVNode('OrgTree', { role: 'tree', ...props }, ...children);
+}
+
+export function IssueList(
+  props: IssueListProps = {},
+  ...children: DesktopVNodeChild[]
+): DesktopVNode {
+  return createDesktopVNode(
+    'IssueList',
+    { role: 'list', state: props.state ?? 'open', ...props },
+    ...children,
+  );
+}
+
+export function NotebookPreview(
+  props: NotebookPreviewProps = {},
+  ...children: DesktopVNodeChild[]
+): DesktopVNode {
+  return createDesktopVNode(
+    'NotebookPreview',
+    { role: 'document', readOnly: props.readOnly ?? true, ...props },
+    ...children,
+  );
+}
+
 export const DESKTOP_UI_KIT = {
   DesktopRoot,
   TopBar,
@@ -611,6 +700,10 @@ export const DESKTOP_UI_KIT = {
   NotificationToast,
   SettingsSection,
   SectiumSurface,
+  GitGraph,
+  OrgTree,
+  IssueList,
+  NotebookPreview,
 } as const;
 
 /**

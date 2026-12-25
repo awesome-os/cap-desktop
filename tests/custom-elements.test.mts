@@ -95,7 +95,7 @@ test('define is idempotent for same URN and throws on conflicting tag or URN', (
   }, /already registered/);
 });
 
-test('registerUnifiedDesktopElements registers all 16 UI_ELEMENT_REGISTRY entries and mirrors to optional target', () => {
+test('registerUnifiedDesktopElements registers all 20 UI_ELEMENT_REGISTRY entries and mirrors to optional target', () => {
   const registry = createOsmiumCustomElementRegistry();
   const mirrored = new Map<string, unknown>();
   const mockTarget: NativeCustomElementRegistryTarget = {
@@ -111,9 +111,9 @@ test('registerUnifiedDesktopElements registers all 16 UI_ELEMENT_REGISTRY entrie
   };
 
   const tags = registerUnifiedDesktopElements(registry, mockTarget);
-  assert.equal(tags.length, 16);
-  assert.equal(registry.list().length, 16);
-  assert.equal(mirrored.size, 16);
+  assert.equal(tags.length, 20);
+  assert.equal(registry.list().length, 20);
+  assert.equal(mirrored.size, 20);
 
   for (const name of DESKTOP_UI_ELEMENTS) {
     const entry = UI_ELEMENT_REGISTRY[name];
@@ -133,10 +133,10 @@ test('registerUnifiedDesktopElements registers all 16 UI_ELEMENT_REGISTRY entrie
   // Calling again is completely idempotent for both registry and target
   const secondTags = registerUnifiedDesktopElements(registry, mockTarget);
   assert.deepEqual(secondTags, tags);
-  assert.equal(registry.list().length, 16);
-  assert.equal(mirrored.size, 16);
+  assert.equal(registry.list().length, 20);
+  assert.equal(mirrored.size, 20);
 
   const manifest = registry.exportManifest();
-  assert.equal(manifest.count, 16);
-  assert.equal(manifest.elements.length, 16);
+  assert.equal(manifest.count, 20);
+  assert.equal(manifest.elements.length, 20);
 });

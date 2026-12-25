@@ -294,7 +294,7 @@ function resolveBaseElementClass(): OsmiumCustomElementConstructor {
 }
 
 /**
- * Registers all 16 `UI_ELEMENT_REGISTRY` entries (`osmium-desktop-root`,
+ * Registers all 20 `UI_ELEMENT_REGISTRY` entries (`osmium-desktop-root`,
  * `osmium-topbar`, `osmium-dock`, etc.) into the portable `registry`, and
  * optionally mirrors them into a real browser `globalThis.customElements`
  * target when provided.
