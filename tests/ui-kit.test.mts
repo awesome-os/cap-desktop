@@ -12,6 +12,7 @@ import {
   Launcher,
   MenuBar,
   NotificationToast,
+  SectiumSurface,
   SettingsSection,
   SplitPane,
   TabBar,
@@ -43,18 +44,22 @@ const EXPECTED_ELEMENTS = [
   'Dialog',
   'NotificationToast',
   'SettingsSection',
+  'SectiumSurface',
 ] as const;
 
 const THEME = DESKTOP_THEMES[0];
 
-test('DESKTOP_UI_ELEMENTS and factory functions cover all 15 unified elements', () => {
-  assert.equal(DESKTOP_UI_ELEMENTS.length, 15);
+test('DESKTOP_UI_ELEMENTS and factory functions cover all 16 unified elements', () => {
+  assert.equal(DESKTOP_UI_ELEMENTS.length, 16);
   assert.deepEqual([...DESKTOP_UI_ELEMENTS], [...EXPECTED_ELEMENTS]);
 
   for (const name of EXPECTED_ELEMENTS) {
     const factory = DESKTOP_UI_KIT[name];
     assert.equal(typeof factory, 'function', `Expected factory for ${name}`);
   }
+
+  const sectium = SectiumSurface({ surfaceId: 'surf-1' });
+  assert.equal(sectium.props.protocol, 'b8g-sectium-v1');
 
   const samples: DesktopVNode[] = [
     DesktopRoot({ mode: 'modern-glass', theme: THEME }),
@@ -72,6 +77,7 @@ test('DESKTOP_UI_ELEMENTS and factory functions cover all 15 unified elements', 
     Dialog({ title: 'Confirm', open: true }),
     NotificationToast({ title: 'Saved', message: 'File written.', severity: 'success' }),
     SettingsSection({ title: 'Appearance' }),
+    sectium,
   ];
 
   assert.deepEqual(
@@ -171,9 +177,9 @@ test('getUnifiedUiKitBrowserModule returns syntactically valid ES module registe
   });
 });
 
-test('UI_ELEMENT_REGISTRY indexes all 15 elements with unique urn:b8g:ui:* entries', () => {
+test('UI_ELEMENT_REGISTRY indexes all 16 elements with unique urn:b8g:ui:* entries', () => {
   const keys = Object.keys(UI_ELEMENT_REGISTRY);
-  assert.equal(keys.length, 15);
+  assert.equal(keys.length, 16);
   assert.deepEqual(keys, [...DESKTOP_UI_ELEMENTS]);
 
   const urns = new Set<string>();
@@ -206,5 +212,5 @@ test('UI_ELEMENT_REGISTRY indexes all 15 elements with unique urn:b8g:ui:* entri
     tags.add(entry.tagName);
   }
 
-  assert.equal(urns.size, 15);
+  assert.equal(urns.size, 16);
 });

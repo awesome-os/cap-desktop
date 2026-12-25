@@ -3,7 +3,7 @@
  * @description Unified Desktop UI Kit for `cap-desktop`.
  *
  * Provides a single zero-dependency virtual node contract (`DesktopVNode`),
- * element factories for all 15 unified desktop primitives (usable by both
+ * element factories for all 16 unified desktop primitives (usable by both
  * React-UGDF reconcilers and custom element renderers), the `--osm-*` CSS
  * custom property theme contract, full-bleed single-app kiosk mode in
  * `DesktopRoot`, and a self-contained browser ES module registering core
@@ -32,6 +32,7 @@ export const DESKTOP_UI_ELEMENTS = [
   'Dialog',
   'NotificationToast',
   'SettingsSection',
+  'SectiumSurface',
 ] as const;
 
 export type DesktopUiElementName = (typeof DESKTOP_UI_ELEMENTS)[number];
@@ -194,6 +195,13 @@ export const UI_ELEMENT_REGISTRY: Readonly<
     renderBackends: UI_RENDER_BACKENDS,
     themeTokens: ['--osm-surface-bg', '--osm-text', '--osm-muted-text', '--osm-border-light', '--osm-border-dark'],
   },
+  SectiumSurface: {
+    id: 'sectium-surface',
+    urn: 'urn:b8g:ui:sectium-surface',
+    tagName: 'osmium-sectium-surface',
+    renderBackends: UI_RENDER_BACKENDS,
+    themeTokens: ['--osm-surface-bg', '--osm-text', '--osm-border-dark', '--osm-accent'],
+  },
 } as const;
 
 export type DesktopVNodeChild =
@@ -305,6 +313,11 @@ export interface NotificationToastProps extends BaseElementProps {
 export interface SettingsSectionProps extends BaseElementProps {
   readonly title: string;
   readonly description?: string;
+}
+
+export interface SectiumSurfaceProps extends BaseElementProps {
+  readonly protocol?: string;
+  readonly surfaceId?: string;
 }
 
 /**
@@ -570,6 +583,17 @@ export function SettingsSection(
   return createDesktopVNode('SettingsSection', { role: 'region', ...props }, ...children);
 }
 
+export function SectiumSurface(
+  props: SectiumSurfaceProps = {},
+  ...children: DesktopVNodeChild[]
+): DesktopVNode {
+  return createDesktopVNode(
+    'SectiumSurface',
+    { role: 'region', ...props, protocol: 'b8g-sectium-v1' },
+    ...children,
+  );
+}
+
 export const DESKTOP_UI_KIT = {
   DesktopRoot,
   TopBar,
@@ -586,6 +610,7 @@ export const DESKTOP_UI_KIT = {
   Dialog,
   NotificationToast,
   SettingsSection,
+  SectiumSurface,
 } as const;
 
 /**
